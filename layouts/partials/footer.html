@@ -1,0 +1,38 @@
+﻿<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{ "/" | relURL }}" aria-label="XMLRXXX 首页">
+          <span class="brand-mark" aria-hidden="true">X</span>
+          <span class="brand-text">XMLRXXX</span>
+        </a>
+        <p>本地小工具集，各做一件事。能放进单文件里解决的，就不拆成一整套服务。</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>工具</h2>
+        <ul>
+          {{- range site.Params.tool_order }}
+            {{- $t := index hugo.Data.tools . }}
+            <li><a href="{{ printf "/tools/%s/" $t.slug | relURL }}">{{ $t.name }} {{ $t.cn }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>站点</h2>
+        <ul>
+          <li><a href="{{ "/tools/" | relURL }}">全部工具</a></li>
+          <li><a href="{{ "/download/" | relURL }}">下载与校验</a></li>
+          <li><a href="{{ "/about/" | relURL }}">关于 XMLRXXX</a></li>
+          <li><a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub 主页</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 XMLRXXX</span>
+      <span>代码以 MIT 许可开源；第三方组件与各工具说明以仓库为准。</span>
+    </div>
+  </div>
+</footer>

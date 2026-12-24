@@ -1,0 +1,9 @@
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- with resources.Get $src -}}
+  {{- $r := .Resize "256x256 webp q88" -}}
+  <img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async">
+{{- else -}}
+  <img src="{{ $src | relURL }}" alt="{{ $alt }}" width="256" height="256" loading="{{ $loading }}">
+{{- end -}}

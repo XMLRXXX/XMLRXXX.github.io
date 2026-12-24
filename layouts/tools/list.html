@@ -1,0 +1,20 @@
+﻿{{ define "main" }}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{{ "/" | relURL }}">首页</a><span>/</span><span>工具</span></p>
+    <h1>全部工具</h1>
+    <p class="page-lede">每个工具只解决一件具体的小事，都能单独下载使用。</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="tool-rows">
+      {{- range site.Params.tool_order }}
+        {{- $tool := index hugo.Data.tools . }}
+        {{- partial "tool-row.html" (dict "tool" $tool "thumb" true) }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,156 @@
+﻿{{ define "main" }}
+{{- $tool := index hugo.Data.tools .Params.tool -}}
+{{- $wide := slice -}}
+{{- $phones := slice -}}
+{{- range $tool.screenshots -}}
+  {{- if eq .shape "phone" -}}
+    {{- $phones = $phones | append . -}}
+  {{- else -}}
+    {{- $wide = $wide | append . -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="tool-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="{{ "/" | relURL }}">首页</a><span>/</span><a href="{{ "/tools/" | relURL }}">工具</a><span>/</span><span>{{ $tool.name }}</span></p>
+
+    <div class="tool-hero-main">
+      <span class="icon-tile icon-tile-xl">{{ partial "icon.html" (dict "src" $tool.icon "loading" "eager") }}</span>
+      <div class="tool-hero-copy">
+        <p class="tool-overline">{{ $tool.series }} / {{ $tool.series_label }}</p>
+        <h1>{{ $tool.name }} <span>{{ $tool.cn }}</span></h1>
+        <p class="tool-tagline">{{ $tool.tagline }}</p>
+        <div class="tag-row">
+          {{- range $tool.tags }}<span class="tag">{{ . }}</span>{{ end }}
+        </div>
+      </div>
+    </div>
+
+    <dl class="tool-meta-row">
+      <div><dt>最新版本</dt><dd>{{ $tool.version_note }}</dd></div>
+      <div><dt>平台</dt><dd>{{ delimit $tool.platforms " / " }}</dd></div>
+      <div><dt>许可</dt><dd>{{ $tool.license }}</dd></div>
+      <div><dt>形态</dt><dd>{{ $tool.size_label }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+    {{- if eq (len $wide) 1 }}
+      {{- range $wide }}
+        {{- $shot := . }}
+        <figure class="gallery-single{{ if eq $tool.slug "phone-remote" }} is-square{{ end }}">
+          <div class="gallery-frame">
+            {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" (cond (eq $tool.slug "phone-remote") "(max-width: 680px) calc(100vw - 40px), 620px" "(max-width: 1100px) calc(100vw - 40px), 1040px")) }}
+          </div>
+          <figcaption>{{ $shot.caption }}</figcaption>
+        </figure>
+      {{- end }}
+    {{- else if gt (len $wide) 1 }}
+      <div class="gallery-wide-grid">
+        {{- range $wide }}
+          {{- $shot := . }}
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" "(max-width: 680px) calc(100vw - 40px), (max-width: 1240px) calc(50vw - 36px), 600px") }}
+            </div>
+            <figcaption>{{ $shot.caption }}</figcaption>
+          </figure>
+        {{- end }}
+      </div>
+    {{- end }}
+
+    {{- with $phones }}
+    <div class="phone-grid">
+      {{- range . }}
+        {{- $shot := . }}
+        <figure class="phone-card">
+          <div class="phone-frame">
+            {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" "(max-width: 680px) 30vw, 235px") }}
+          </div>
+          <figcaption>{{ $shot.caption }}</figcaption>
+        </figure>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container tool-layout">
+    <div class="tool-main">
+      <section class="content-block" id="about">
+        <h2>关于 {{ $tool.name }}</h2>
+        {{- range $tool.intro }}<p>{{ . }}</p>{{ end }}
+      </section>
+
+      <section class="content-block" id="features">
+        <h2>核心特性</h2>
+        <div class="feature-grid">
+          {{- range $tool.features }}
+          <div class="feature-item">
+            <h3>{{ .title }}</h3>
+            <p>{{ .text }}</p>
+          </div>
+          {{- end }}
+        </div>
+      </section>
+
+      <section class="content-block" id="start">
+        <h2>快速开始</h2>
+        <ol class="steps">
+          {{- range $tool.quickstart }}
+          <li><span>{{ . }}</span></li>
+          {{- end }}
+        </ol>
+      </section>
+
+      <section class="content-block" id="tech">
+        <h2>技术栈</h2>
+        <ul class="chip-list">
+          {{- range $tool.tech }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </section>
+
+      <details class="disclaimer">
+        <summary>说明与免责声明</summary>
+        <ul>
+          {{- range $tool.disclaimer }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </details>
+
+      <p class="back-link"><a href="{{ "/tools/" | relURL }}">← 返回全部工具</a></p>
+    </div>
+
+    <aside class="tool-aside" aria-label="下载与链接">
+      <div class="aside-panel">
+        <h2>下载 {{ $tool.name }}</h2>
+        <div class="download-stack">
+          {{- range $tool.downloads }}
+          <a class="download-button{{ if .primary }} is-primary{{ end }}" href="{{ .url }}" target="_blank" rel="noopener">
+            <span class="download-button-label">{{ .label }}</span>
+            <span class="download-button-meta">{{ .meta }}</span>
+            <span class="download-button-file">{{ .file }}</span>
+          </a>
+          {{- end }}
+        </div>
+        <ul class="aside-links">
+          <li><a href="{{ $tool.sha256_url }}" target="_blank" rel="noopener">SHA256SUMS.txt 校验文件</a></li>
+          <li><a href="{{ $tool.release_url }}" target="_blank" rel="noopener">GitHub Releases</a></li>
+          <li><a href="{{ $tool.repo }}" target="_blank" rel="noopener">源码仓库</a></li>
+        </ul>
+      </div>
+
+      <div class="aside-panel">
+        <h2>文档与反馈</h2>
+        <ul class="aside-links">
+          {{- range $tool.docs }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{{ end }}

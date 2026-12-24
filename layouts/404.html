@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="not-found">
+  <div class="container">
+    <p class="not-found-code">404</p>
+    <h1>这个页面不在这里</h1>
+    <p>链接可能已经改过，或者你输错了一个地址。可以从工具列表或首页重新找。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ "/tools/" | relURL }}">浏览全部工具</a>
+      <a class="btn btn-secondary" href="{{ "/" | relURL }}">回到首页</a>
+    </div>
+  </div>
+</section>
+{{ end }}

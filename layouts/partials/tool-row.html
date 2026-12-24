@@ -1,0 +1,21 @@
+{{- $tool := .tool -}}
+{{- $thumb := .thumb | default false -}}
+{{- $lead := "" -}}
+{{- range $tool.screenshots }}{{ if .lead }}{{ $lead = . }}{{ end }}{{ end -}}
+<a class="tool-row tool-row--{{ $tool.slug }}" href="{{ printf "/tools/%s/" $tool.slug | relURL }}">
+  <span class="row-icon icon-tile">{{ partial "icon.html" (dict "src" $tool.icon) }}</span>
+  <span class="row-main">
+    <span class="row-title"><strong>{{ $tool.name }}</strong><span>{{ $tool.cn }}</span></span>
+    <span class="row-desc">{{ $tool.short }}</span>
+  </span>
+  <span class="row-meta">
+    <span class="row-version">{{ $tool.release_tag }}</span>
+    <span class="row-platform">{{ delimit $tool.platforms " / " }}</span>
+  </span>
+  {{- if and $thumb $lead }}
+  <span class="row-thumb">
+    {{ partial "shot.html" (dict "src" $lead.src "alt" "" "sizes" "158px") }}
+  </span>
+  {{- end }}
+  <span class="row-go" aria-hidden="true">查看</span>
+</a>

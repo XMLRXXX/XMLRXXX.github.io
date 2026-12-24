@@ -1,0 +1,55 @@
+﻿{{ define "main" }}
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="{{ "/" | relURL }}">首页</a><span>/</span><span>下载</span></p>
+    <h1>下载</h1>
+    <p class="page-lede">各工具的最新版本都放在各自的 GitHub Release。下面直接给出安装文件入口，版本号和 SHA256 校验文件也在同一页。</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="download-list">
+      {{- range site.Params.tool_order }}
+        {{- $tool := index hugo.Data.tools . }}
+        <article class="download-item">
+          <div class="download-item-head">
+            <span class="icon-tile icon-tile-lg">{{ partial "icon.html" (dict "src" $tool.icon) }}</span>
+            <div>
+              <h2><a href="{{ printf "/tools/%s/" $tool.slug | relURL }}">{{ $tool.name }} <span>{{ $tool.cn }}</span></a></h2>
+              <p>{{ $tool.tagline }}</p>
+            </div>
+          </div>
+
+          <div class="download-item-actions">
+            {{- range $tool.downloads }}
+            <a class="btn {{ if .primary }}btn-primary{{ else }}btn-secondary{{ end }} download-btn" href="{{ .url }}" target="_blank" rel="noopener">
+              <span>{{ .label }}</span>
+              <small>{{ .meta }}</small>
+            </a>
+            {{- end }}
+          </div>
+
+          <div class="download-item-meta">
+            <span>{{ $tool.version_note }}</span>
+            <span>{{ delimit $tool.platforms " / " }}</span>
+            <a href="{{ $tool.sha256_url }}" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+            <a href="{{ $tool.release_url }}" target="_blank" rel="noopener">Releases</a>
+            <a href="{{ printf "/tools/%s/" $tool.slug | relURL }}">查看详情</a>
+          </div>
+        </article>
+      {{- end }}
+    </div>
+
+    <div class="notice">
+      <h2>下载前说明</h2>
+      <ul>
+        <li>Windows exe 都没有购买代码签名证书，首次运行可能提示「未知发布者」或「已保护你的电脑」；确认文件来自本页对应的 GitHub Release 后，可点「更多信息 → 仍要运行」。</li>
+        <li>如果文件被 SmartScreen 拦截，可右键文件 → 属性 → 勾选「解除锁定」→ 确定，再运行。</li>
+        <li>下载时可同时保存每个仓库的 <code>SHA256SUMS.txt</code>，用于核对文件完整性。</li>
+        <li>PhoneRemote 需要右键「以管理员身份运行」来自动添加防火墙放行规则；手机与电脑要连接同一个 Wi-Fi。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}

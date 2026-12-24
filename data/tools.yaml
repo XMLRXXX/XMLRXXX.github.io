@@ -1,0 +1,448 @@
+music-playlist-sorter:
+  slug: music-playlist-sorter
+  name: MusicSorter
+  cn: 歌单整理
+  series: MusicSorter
+  series_label: 音乐歌单
+  featured: true
+  icon: images/tools/music-playlist-sorter/icon.png
+  hero_image: images/tools/music-playlist-sorter/screenshot-dark.png
+  accent: "#2f6bff"
+  tagline: 把「我喜欢的音乐」，按流派、歌手、上线时间整理成自己的歌单。
+  short: QQ 音乐 / 网易云音乐歌单分类与整理，Windows 桌面版与 Android 手机版共用一套流程。
+  repo: https://github.com/XMLRXXX/music-playlist-sorter
+  release_tag: v2.9.3
+  version: 2.9.3 / 0.5.41
+  version_note: 桌面版 2.9.3 · Android 0.5.41
+  release_url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest
+  sha256_url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest/download/SHA256SUMS.txt
+  platforms:
+    - Windows 10/11
+    - Android 8+
+  license: MIT
+  size_label: 绿色单文件 + APK
+  tags:
+    - QQ 音乐
+    - 网易云音乐
+    - 自动分类
+    - 应用内播放
+  intro:
+    - MusicSorter 把 QQ 音乐和网易云音乐里积累的「我喜欢的音乐」，按流派、歌手、上线时间整理成可以长期维护的自建歌单。桌面端和 Android 端共用同一套整理流程与分类词库。
+    - 登录凭证、分类结果和备份只保存在本机，不上传到作者服务器。
+  features:
+    - title: 双平台通用
+      text: QQ 音乐 / 网易云音乐都能整理，Windows 桌面版与 Android 手机版保持一致流程。
+    - title: 自动分类
+      text: 默认 9 个大类、33 个小类，一首歌最多 3 个标签，支持按流派、歌手、上线时间组合筛选。
+    - title: 分类管理工作台
+      text: 可搜索、重命名、增删、上下移动分类；保存前预览影响，支持撤销。
+    - title: 歌单管理与写入
+      text: 新建、合并、多选删除歌单，向已有歌单追加歌曲；写入前预览命中数量，可调批次和间隔并随时停止。
+    - title: 跨平台歌单搬家
+      text: 支持 QQ 音乐与网易云歌曲跨平台匹配，生成官方链接并只读核对缺失歌曲。
+    - title: 应用内播放
+      text: 支持标准 / HQ / SQ 音质选择与自动降级，提供桌面歌词、迷你模式和播放恢复。
+    - title: 逐字歌词与歌手主页
+      text: 按平台读取逐字歌词，缺少逐字资源时自动回落逐行歌词，并可进入当前平台的在线歌手主页。
+    - title: 本地数据
+      text: 登录凭证、分类结果和备份只保存在本机，不上传作者服务器。
+  screenshots:
+    - src: images/tools/music-playlist-sorter/screenshot-main.png
+      alt: MusicSorter Windows 桌面版浅色主界面
+      caption: Windows 桌面版 · 浅色主界面
+      shape: wide
+      lead: true
+    - src: images/tools/music-playlist-sorter/screenshot-dark.png
+      alt: MusicSorter Windows 桌面版深色主界面
+      caption: Windows 桌面版 · 深色主界面
+      shape: wide
+    - src: images/tools/music-playlist-sorter/android-home.png
+      alt: MusicSorter Android 手机版开始整理
+      caption: Android · 开始整理
+      shape: phone
+    - src: images/tools/music-playlist-sorter/android-likes.png
+      alt: MusicSorter Android 手机版喜欢管理
+      caption: Android · 喜欢管理
+      shape: phone
+    - src: images/tools/music-playlist-sorter/android-playlist.png
+      alt: MusicSorter Android 手机版歌单歌曲
+      caption: Android · 歌单歌曲
+      shape: phone
+  downloads:
+    - label: 下载 Windows 桌面版
+      file: MusicSorter.exe
+      url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest/download/MusicSorter.exe
+      meta: v2.9.3 · 绿色单文件，免安装
+      primary: true
+    - label: 下载 Android 手机版
+      file: MusicSorter-Android-v0.5.41.apk
+      url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest/download/MusicSorter-Android-v0.5.41.apk
+      meta: v0.5.41 · Android 8.0 及以上
+  quickstart:
+    - 下载并打开对应版本。Windows 双击 MusicSorter.exe；Android 安装 APK，首次需允许「安装未知应用」。
+    - 选择 QQ 音乐或网易云音乐并登录。Windows 在右上角选平台后手机扫码；Android 按 App 内提示操作。
+    - 在「开始整理」同步喜欢的音乐，按向导筛选歌曲、预览命中结果并写入歌单。
+  tech:
+    - Python + PySide6
+    - Android WebView
+    - PyInstaller 单文件 EXE
+    - Android SDK 构建 APK
+    - GitHub Actions 自动发布
+  docs:
+    - label: 完整使用说明
+      url: https://github.com/XMLRXXX/music-playlist-sorter/blob/main/docs/USAGE.md
+    - label: 开发与构建
+      url: https://github.com/XMLRXXX/music-playlist-sorter/blob/main/docs/DEV.md
+    - label: 更新日志
+      url: https://github.com/XMLRXXX/music-playlist-sorter/blob/main/CHANGELOG.md
+    - label: 问题反馈
+      url: https://github.com/XMLRXXX/music-playlist-sorter/issues
+  disclaimer:
+    - 本项目为个人开发的非官方工具，与 QQ 音乐、网易云音乐及其关联公司无任何关联。
+    - 软件按「现状」提供，不保证接口长期可用、分类结果完全准确或写入操作不会出错；使用前请自行备份歌单与重要数据。
+    - 平台接口调整、风控、限流或账号异常可能导致登录、同步、写入失败或受限，请遵守平台服务条款并合理控制请求频率。
+
+frame-toolbox:
+  slug: frame-toolbox
+  name: FrameToolbox
+  cn: 本地工具箱
+  series: TinyTools
+  series_label: 媒体处理
+  featured: false
+  icon: images/tools/frame-toolbox/icon.png
+  hero_image: images/tools/frame-toolbox/screenshot-tool.png
+  accent: "#1d7cf2"
+  tagline: 14 个本地媒体工具，收进一个 Windows 单文件 exe。
+  short: 抽帧、裁剪、压缩、格式转换、合并、音频、图片、PDF，内置 FFmpeg / Poppler，离线运行。
+  repo: https://github.com/XMLRXXX/frame-toolbox
+  release_tag: v0.8.2
+  version: 0.8.2
+  version_note: v0.8.2 · Windows 10/11 x64
+  release_url: https://github.com/XMLRXXX/frame-toolbox/releases/latest
+  sha256_url: https://github.com/XMLRXXX/frame-toolbox/releases/latest/download/SHA256SUMS.txt
+  platforms:
+    - Windows 10/11
+  license: MIT
+  size_label: 单文件 EXE
+  tags:
+    - 视频
+    - 音频
+    - 图片
+    - PDF
+  intro:
+    - FrameToolbox 把常用的本地媒体处理收进一个窗口：视频抽帧、裁剪、压缩、格式转换、合并，音频提取与转换，图片压缩、HEIC 转换，以及 PDF 合并、拆分和转图片。
+    - 内置 FFmpeg 7.1 与 Poppler 26.09，不装运行库、不套浏览器内核、不联网。
+  features:
+    - title: 14 个本地媒体工具
+      text: 视频 5 个、音频 4 个、图片 2 个、文档 3 个，全部在一个窗口里完成。
+    - title: 单文件、离线运行
+      text: 内置 FFmpeg 7.1 与 Poppler 26.09，不装运行库、不套浏览器内核、不联网。
+    - title: 视频预览
+      text: 视频类工具支持静帧大图与 12 格缩略图时间轴，裁剪页支持双滑块、关键帧刻度与逐帧微调。
+    - title: 批量处理
+      text: 图片压缩、HEIC 转换、PDF 页面管理支持多文件，支持把文件或文件夹直接拖进窗口。
+    - title: 常用格式齐全
+      text: MP4 / MKV / MOV / TS / WebM、MP3 / FLAC / WAV / M4A / OGG、JPG / PNG / WebP / HEIC 与 PDF。
+    - title: 可控的输出参数
+      text: 裁剪支持无损复制或精确重编码；压缩与格式转换提供画质档、分辨率和码率选项。
+    - title: 原生轻量界面
+      text: Win32 + GDI 自绘，支持浅色 / 深色主题，长文件名悬停显示完整文本。
+  screenshots:
+    - src: images/tools/frame-toolbox/screenshot-home.png
+      alt: FrameToolbox 首页工具列表
+      caption: 首页 · 按视频、音频、图片、文档分类
+      shape: wide
+      lead: true
+    - src: images/tools/frame-toolbox/screenshot-tool.png
+      alt: FrameToolbox 视频裁剪页
+      caption: 视频裁剪 · 预览与逐帧微调
+      shape: wide
+  downloads:
+    - label: 下载 FrameToolbox
+      file: FrameToolbox-0.8.2.exe
+      url: https://github.com/XMLRXXX/frame-toolbox/releases/latest/download/FrameToolbox-0.8.2.exe
+      meta: v0.8.2 · 单文件，无需安装
+      primary: true
+  quickstart:
+    - 下载 FrameToolbox-0.8.2.exe 并双击打开，单文件，无需安装。
+    - 在首页选择工具，拖入文件，调整输出参数。
+    - 点「开始处理」，等待完成；日志写入本地应用数据目录。
+  tech:
+    - Go 1.23
+    - Win32 + GDI 自绘
+    - FFmpeg 7.1
+    - Poppler 26.09
+    - pdfcpu v0.9.1
+  docs:
+    - label: 完整使用说明
+      url: https://github.com/XMLRXXX/frame-toolbox/blob/main/docs/USAGE.md
+    - label: 14 个工具总表
+      url: https://github.com/XMLRXXX/frame-toolbox#工具总表
+    - label: 更新日志
+      url: https://github.com/XMLRXXX/frame-toolbox/blob/main/CHANGELOG.md
+    - label: 问题反馈
+      url: https://github.com/XMLRXXX/frame-toolbox/issues
+  disclaimer:
+    - 本项目为个人开发的开源工具，与 FFmpeg、Poppler、pdfcpu 等第三方项目无隶属或官方关联。
+    - 软件按「现状」提供，不保证处理结果完全准确、画质无损或兼容所有文件；批量转换、裁剪、压缩、删除前请自行备份原始文件。
+    - 内置或调用的第三方组件按各自许可证分发；请勿用于处理来源不明或无权处理的文件。
+
+frame-grab:
+  slug: frame-grab
+  name: FrameGrab
+  cn: 视频抽帧
+  series: TinyTools
+  series_label: 视频处理
+  featured: false
+  icon: images/tools/frame-grab/icon.png
+  hero_image: images/tools/frame-grab/screenshot.png
+  accent: "#16a6d9"
+  tagline: 把视频拆成一帧一帧的图片，不糊、不带进度条、不用手动暂停。
+  short: 按帧、按秒或指定时间点批量截图，内置 FFmpeg，批量队列自动输出 ZIP。
+  repo: https://github.com/XMLRXXX/frame-grab
+  release_tag: v1.12.2
+  version: 1.12.2
+  version_note: v1.12.2 · Windows 10/11 x64
+  release_url: https://github.com/XMLRXXX/frame-grab/releases/latest
+  sha256_url: https://github.com/XMLRXXX/frame-grab/releases/latest/download/SHA256SUMS.txt
+  platforms:
+    - Windows 10/11
+  license: MIT
+  size_label: 单文件 EXE · 约 92 MB
+  tags:
+    - 逐帧定位
+    - 批量抽帧
+    - ZIP 导出
+    - 内置 FFmpeg
+  intro:
+    - FrameGrab 把视频拆成一帧一帧的图片，支持一次排队批量抽帧，每个视频跑完自动打一个 ZIP。
+    - Windows 单文件 exe，内置视频处理组件，不套浏览器、不起本地服务，也不需要另装解码器。
+  features:
+    - title: 逐帧定位
+      text: 左右方向键走一帧，Shift + 方向键走一秒，Home / End 跳首尾，C 截取当前帧。
+    - title: 四种批量方式
+      text: 每 N 秒、每 N 帧、指定时间点、均匀间隔，想按哪种方式抽都可以。
+    - title: 格式覆盖
+      text: MP4 / MKV / AVI / WMV / FLV / TS / HEVC / ProRes 全走内置 FFmpeg。
+    - title: 输出可控
+      text: 支持 PNG / JPG / WebP，可限制在 1920 或 1280 宽以内。
+    - title: 结果管理
+      text: 缩略图网格、单张保存、勾选导出 ZIP，支持时间轴打点。
+    - title: 批量队列
+      text: 一次多选一批视频，统一参数挨个处理，每个视频单独输出一个 ZIP。
+    - title: 进度与取消
+      text: 批量抽帧显示百分比和剩余时间，随时可以取消。
+    - title: 轻量单文件
+      text: Win32 + GDI 自绘，不套浏览器、不起本地服务，不装运行库和浏览器内核。
+  screenshots:
+    - src: images/tools/frame-grab/screenshot.png
+      alt: FrameGrab 主界面
+      caption: 预览、逐帧定位与批量抽帧
+      shape: wide
+      lead: true
+  downloads:
+    - label: 下载 FrameGrab
+      file: FrameGrab.exe
+      url: https://github.com/XMLRXXX/frame-grab/releases/latest/download/FrameGrab.exe
+      meta: v1.12.2 · 单文件，无需安装
+      primary: true
+  quickstart:
+    - 下载 FrameGrab.exe，双击运行；没有安装程序，也没有运行库依赖。
+    - 点「选择视频」或把视频拖进窗口，用方向键找到位置后点「截取此帧」。
+    - 需要批量时在右侧选方式、格式与尺寸，勾选后导出 ZIP。
+  tech:
+    - Go 1.23
+    - Win32 + GDI 自绘
+    - FFmpeg 7.1（go:embed 内置）
+    - 单文件 EXE
+  docs:
+    - label: 完整使用说明
+      url: https://github.com/XMLRXXX/frame-grab/blob/main/docs/USAGE.md
+    - label: 开发与构建
+      url: https://github.com/XMLRXXX/frame-grab/blob/main/docs/DEV.md
+    - label: 更新日志
+      url: https://github.com/XMLRXXX/frame-grab/blob/main/CHANGELOG.md
+    - label: 问题反馈
+      url: https://github.com/XMLRXXX/frame-grab/issues
+  disclaimer:
+    - 本项目为个人开发的开源工具，与 FFmpeg 项目无隶属或官方关联。
+    - 软件按「现状」提供，不保证抽帧结果、帧数计算或格式兼容完全准确；处理前请自行备份原始视频与重要文件。
+    - 分发版本内含 GPLv3 的 FFmpeg，按其许可证及相关第三方条款执行；请仅处理自己有权使用的视频素材。
+
+chat-clean:
+  slug: chat-clean
+  name: ChatClean
+  cn: 对话清洗
+  series: TinyTools
+  series_label: 文本清洗
+  featured: false
+  icon: images/tools/chat-clean/icon.png
+  hero_image: images/tools/chat-clean/screenshot.png
+  accent: "#1cae7a"
+  tagline: 把导出的对话 JSON 洗成干净的 txt，只留正文，切块打包成 ZIP。
+  short: 去掉思考过程、系统提示和重复段，支持豆包、ChatGPT、Claude 与通用对话格式，本地离线处理。
+  repo: https://github.com/XMLRXXX/chat-clean
+  release_tag: v2.0.2
+  version: 2.0.2
+  version_note: v2.0.2 · Windows 10/11 x64
+  release_url: https://github.com/XMLRXXX/chat-clean/releases/latest
+  sha256_url: https://github.com/XMLRXXX/chat-clean/releases/latest/download/SHA256SUMS.txt
+  platforms:
+    - Windows 10/11
+  license: MIT
+  size_label: 单文件 EXE · 约 4 MB
+  tags:
+    - 去思考过程
+    - 智能去重
+    - 分块打包
+    - 本地离线
+  intro:
+    - ChatClean 把对话导出的 JSON 洗成干净的 txt：只留正文，去掉思考过程、系统提示和重复段，再按字数切块打包成 ZIP。
+    - 支持豆包、ChatGPT（mapping 树）、Claude、通用 {role, content} 数组，以及纯文本与 Markdown。所有处理都在本机完成，不联网、不上传。
+  features:
+    - title: 自动识别对话格式
+      text: 支持豆包、ChatGPT（mapping 树）、Claude、通用 {role, content} 数组、纯文本与 Markdown。
+    - title: 只留干净正文
+      text: 默认剔除思考过程和系统提示；可按「全部 / 只留我 / 只留 AI」筛选角色，也可保留时间戳。
+    - title: 智能去重
+      text: 同一角色、同一段落、一字不差且超过门槛时才删除，只删后出现的内容。
+    - title: 按字数切块
+      text: 默认每块 3000 字，优先在段落之间切；单段过长才按句号切，代码块整块保留不拆。
+    - title: 实时试算与预览
+      text: 选文件后立即显示「我·字 / AI·字 / 思考·丢弃 / 重复·删除」四张数字卡，以及第一块开头预览。
+    - title: 本地离线
+      text: 所有处理都在本机完成，不联网、不上传；单文件 exe，不依赖 WebView2 或运行时。
+    - title: 设置与导出
+      text: 支持固定保存目录、默认前缀、文件名加日期、同名覆盖策略、界面缩放与窗口记忆。
+    - title: 键盘与命令行
+      text: 完整支持 Tab 导航，提供 --export、--selftest、--version、--clean 等命令行参数。
+  screenshots:
+    - src: images/tools/chat-clean/screenshot.png
+      alt: ChatClean 主界面
+      caption: 导入对话、试算字数与切块预览
+      shape: wide
+      lead: true
+  downloads:
+    - label: 下载 ChatClean
+      file: ChatClean.exe
+      url: https://github.com/XMLRXXX/chat-clean/releases/latest/download/ChatClean.exe
+      meta: v2.0.2 · 单文件，约 4 MB
+      primary: true
+  quickstart:
+    - 下载 ChatClean.exe，双击运行；单文件，不用安装运行时。
+    - 点虚线投放区或把 JSON / MD / TXT 拖进窗口，右侧会显示识别到的格式与试算结果。
+    - 按需切换角色筛选、剔除思考、智能去重、时间戳与每块字数，点「打包保存 ZIP」。
+  tech:
+    - Go 1.23（核心清洗逻辑为纯 Go）
+    - Win32 + GDI 自绘
+    - 不依赖 WebView2
+    - 单文件 EXE
+  docs:
+    - label: 完整使用说明
+      url: https://github.com/XMLRXXX/chat-clean/blob/main/docs/USAGE.md
+    - label: 开发与构建
+      url: https://github.com/XMLRXXX/chat-clean/blob/main/docs/DEV.md
+    - label: 更新日志
+      url: https://github.com/XMLRXXX/chat-clean/blob/main/CHANGELOG.md
+    - label: 问题反馈
+      url: https://github.com/XMLRXXX/chat-clean/issues
+  disclaimer:
+    - 本项目为个人开发的本地工具，与任何对话平台或其关联公司无官方关联。
+    - 软件按「现状」提供，去重、清洗、打包结果可能因输入格式差异而不准确；操作前请备份原始对话文件。
+    - 对话内容可能包含个人隐私或敏感信息，请妥善保管导出文件，不要随意外传；请仅处理自己有权使用的数据。
+
+phone-remote:
+  slug: phone-remote
+  name: PhoneRemote
+  cn: 手机遥控
+  series: TinyTools
+  series_label: 局域网控制
+  featured: false
+  icon: images/tools/phone-remote/icon.png
+  hero_image: images/tools/phone-remote/screenshot-desktop.png
+  accent: "#3d6bff"
+  tagline: 手机当电脑的无线键鼠，手机不装 App，扫个码就能用。
+  short: 手机与电脑连同一个 Wi-Fi 即可控制；支持指针、手势、看屏幕点击和文字输入。
+  repo: https://github.com/XMLRXXX/phone-remote
+  release_tag: v1.10.2
+  version: 1.10.2
+  version_note: v1.10.2 · Windows 10/11 x64
+  release_url: https://github.com/XMLRXXX/phone-remote/releases/latest
+  sha256_url: https://github.com/XMLRXXX/phone-remote/releases/latest/download/SHA256SUMS.txt
+  platforms:
+    - Windows 10/11
+    - 手机浏览器
+  license: MIT
+  size_label: 单文件 EXE · 约 8.9 MB
+  tags:
+    - 扫码直连
+    - 指针 / 手势
+    - 看屏幕
+    - 局域网
+  intro:
+    - PhoneRemote 把手机变成电脑的无线键鼠：手机不装 App，扫一下电脑窗口里的二维码就能连接，手机与电脑连同一个 Wi-Fi 即可。
+    - 电脑端是 Go + Win32 GDI 原生窗口，内置 HTTP 服务与手机单页；不上传云端，关掉窗口即停止服务。
+  features:
+    - title: 手机不装 App
+      text: 扫描电脑窗口里的二维码即可连接，二维码自带配对码，也可以用微信「扫一扫」。
+    - title: 三种操作模式
+      text: 指针模式移动光标，手势模式上下滑滚轮、左右滑进退 10 秒，刷抖音模式保留四个大键。
+    - title: 看屏幕点哪打哪
+      text: 手机实时显示电脑画面，支持流畅 / 均衡 / 高清三档画质，双屏时可选择屏 1 / 屏 2。
+    - title: 底部快捷键
+      text: 上一条、下一条、进退 10 秒、暂停、确认、返回、音量与静音，按住可连发。
+    - title: 组合键与文字输入
+      text: 复制、粘贴、剪切、全选、撤销、切窗口、显示桌面、刷新；文字支持直接打字、发到剪贴板或读电脑剪贴板。
+    - title: 局域网直连
+      text: 电脑端内置 HTTP 服务与手机单页，不上传云端，关掉窗口即停止服务。
+    - title: 配对与重连
+      text: 每次启动生成 6 位配对码，绑定一次记 7 天；手机页面每 3 秒自动检查连接状态。
+    - title: 换网不用重启
+      text: 电脑切换 Wi-Fi 或热点后自动刷新地址与二维码，手机连到同一个新 Wi-Fi 后重新扫码即可。
+  screenshots:
+    - src: images/tools/phone-remote/screenshot-desktop.png
+      alt: PhoneRemote 电脑端窗口
+      caption: 电脑端 · 二维码、地址与配对码
+      shape: square
+      lead: true
+    - src: images/tools/phone-remote/screenshot.png
+      alt: PhoneRemote 手机端主界面
+      caption: 手机端 · 指针与快捷键
+      shape: phone
+    - src: images/tools/phone-remote/screenshot-view.png
+      alt: PhoneRemote 看屏幕界面
+      caption: 手机端 · 看屏幕点击
+      shape: phone
+    - src: images/tools/phone-remote/screenshot-keys.png
+      alt: PhoneRemote 指针模式界面
+      caption: 手机端 · 指针模式
+      shape: phone
+  downloads:
+    - label: 下载 PhoneRemote
+      file: PhoneRemote.exe
+      url: https://github.com/XMLRXXX/phone-remote/releases/latest/download/PhoneRemote.exe
+      meta: v1.10.2 · 单文件，约 8.9 MB
+      primary: true
+  quickstart:
+    - 下载 PhoneRemote.exe，右键选择「以管理员身份运行」，以便自动添加防火墙放行规则。
+    - 桌面弹出 PhoneRemote 窗口，左侧是二维码，右侧是地址和 6 位配对码。
+    - 手机连接与电脑相同的 Wi-Fi，用微信「扫一扫」扫描二维码即可连接；也可以手动输入地址和配对码。
+  tech:
+    - Go 1.23 + Win32 GDI
+    - 局域网 HTTP 服务
+    - 内嵌单页 HTML / CSS / JS
+    - github.com/skip2/go-qrcode
+    - 单文件 EXE
+  docs:
+    - label: 完整使用说明
+      url: https://github.com/XMLRXXX/phone-remote/blob/main/docs/USAGE.md
+    - label: 开发与构建
+      url: https://github.com/XMLRXXX/phone-remote/blob/main/docs/DEV.md
+    - label: 更新日志
+      url: https://github.com/XMLRXXX/phone-remote/blob/main/CHANGELOG.md
+    - label: 问题反馈
+      url: https://github.com/XMLRXXX/phone-remote/issues
+  disclaimer:
+    - 本项目为个人开发的非官方工具，与相关系统或软件厂商无关联。
+    - 仅限在可信 Wi-Fi / 局域网内控制自己的设备；请妥善保管配对码与二维码，不要暴露在公网或让他人未经授权连接。
+    - 模拟键鼠可能触发部分软件的风控或账号安全验证；相关风险请自行评估，严禁用于未经授权的设备控制。

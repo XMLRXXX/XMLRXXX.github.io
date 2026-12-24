@@ -1,0 +1,27 @@
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $class := .class -}}
+{{- $fetchpriority := .fetchpriority -}}
+{{- with resources.Get $src -}}
+  {{- $img := . -}}
+  {{- $candidates := slice -}}
+  {{- range slice 360 480 640 800 960 1280 1600 -}}
+    {{- if lt . $img.Width -}}
+      {{- $candidates = $candidates | append ($img.Resize (printf "%dx webp q86" .)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if lt $img.Width 1600 -}}
+    {{- $candidates = $candidates | append ($img.Resize (printf "%dx webp q86" $img.Width)) -}}
+  {{- end -}}
+  {{- if gt (len $candidates) 0 -}}
+    {{- $fallback := index $candidates 0 -}}
+    {{- range $candidates -}}
+      {{- if and (le .Width 960) (gt .Width $fallback.Width) -}}{{- $fallback = . -}}{{- end -}}
+    {{- end -}}
+    <img src="{{ $fallback.RelPermalink }}" srcset="{{ range $i, $c := $candidates }}{{ if $i }}, {{ end }}{{ $c.RelPermalink }} {{ $c.Width }}w{{ end }}" sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $class }} class="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+  {{- else -}}
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $class }} class="{{ . }}"{{ end }}{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+  {{- end -}}
+{{- end -}}

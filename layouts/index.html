@@ -1,0 +1,180 @@
+﻿{{ define "main" }}
+{{- $tools := slice -}}
+{{- range site.Params.tool_order }}{{ $tools = $tools | append (index hugo.Data.tools .) }}{{ end -}}
+{{- $music := index hugo.Data.tools "music-playlist-sorter" -}}
+{{- $tiny := slice -}}
+{{- range site.Params.tiny_order }}{{ $tiny = $tiny | append (index hugo.Data.tools .) }}{{ end -}}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span class="kicker-dot" aria-hidden="true"></span>本地小工具集 · 免费开源</p>
+      <h1 class="hero-title">
+        <span class="hero-name">XMLRXXX</span>
+        <span class="hero-sub">本地小工具，<br>各做一件事。</span>
+      </h1>
+      <p class="hero-lede">整理两个平台的歌单、抽帧和转码、清洗导出的对话、把手机变成电脑遥控器。都能在本机完成，就用单文件把事做完。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">浏览全部工具</a>
+        <a class="btn btn-secondary" href="{{ "/download/" | relURL }}">查看全部下载</a>
+      </div>
+      <ul class="hero-facts" aria-label="站点概览">
+        <li><strong>桌面 + 手机</strong><span>覆盖平台</span></li>
+        <li><strong>MIT</strong><span>代码开源</span></li>
+        <li><strong>本地优先</strong><span>离线可用</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-workbench" data-workbench>
+      <div class="stage-bar">
+        <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="stage-path">当前预览 · <span data-stage-name>{{ $music.name }}</span></span>
+        <span class="stage-live"><i aria-hidden="true"></i>local</span>
+      </div>
+
+      <div class="stage-window">
+        {{- range $i, $slug := site.Params.tool_order }}
+          {{- $tool := index hugo.Data.tools $slug }}
+          {{- with $tool.hero_image }}
+          <figure class="stage-shot{{ if eq $i 0 }} is-active{{ end }}{{ if eq $tool.slug "phone-remote" }} is-square{{ end }}" data-shot="{{ $tool.slug }}"{{ if ne $i 0 }} hidden{{ end }}>
+            {{ partial "shot.html" (dict "src" $tool.hero_image "alt" (printf "%s 界面预览" $tool.name) "sizes" "(max-width: 680px) calc(100vw - 50px), (max-width: 900px) 620px, 540px" "loading" "eager" "fetchpriority" (cond (eq $i 0) "high" "")) }}
+          </figure>
+          {{- end }}
+        {{- end }}
+      </div>
+
+      <div class="stage-caption">
+        <div class="stage-caption-text">
+          <strong data-stage-title>{{ $music.name }} {{ $music.cn }}</strong>
+          <p data-stage-desc>{{ $music.short }}</p>
+        </div>
+        <a class="text-link" data-stage-link href="{{ printf "/tools/%s/" $music.slug | relURL }}">查看详情</a>
+      </div>
+
+      <div class="dock" role="group" aria-label="切换工具预览">
+        {{- range $i, $slug := site.Params.tool_order }}
+          {{- $tool := index hugo.Data.tools $slug }}
+          <button
+            class="dock-item{{ if eq $i 0 }} is-active{{ end }}"
+            type="button"
+            data-dock="{{ $tool.slug }}"
+            data-name="{{ $tool.name }}"
+            data-cn="{{ $tool.cn }}"
+            data-desc="{{ $tool.short }}"
+            data-link="{{ printf "/tools/%s/" $tool.slug | relURL }}"
+            aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+            aria-label="预览 {{ $tool.name }} {{ $tool.cn }}">
+            <span class="dock-icon">{{ partial "icon.html" (dict "src" $tool.icon "loading" "eager") }}</span>
+            <span class="dock-label">{{ $tool.name }}</span>
+          </button>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section catalog-section" id="catalog">
+  <div class="container">
+    <div class="section-heading">
+      <h2>工具一览</h2>
+      <p>跨平台和 Windows 本地工具都有。没有统一账号体系，也没有在线服务，装好就能用。</p>
+    </div>
+
+    <article class="feature-music">
+      <div class="feature-music-copy">
+        <div class="feature-title-row">
+          <span class="icon-tile icon-tile-lg">{{ partial "icon.html" (dict "src" $music.icon) }}</span>
+          <div>
+            <span class="feature-overline">MusicSorter</span>
+            <h3>{{ $music.cn }}</h3>
+          </div>
+        </div>
+        <p class="feature-lede">{{ $music.tagline }}</p>
+        <p class="feature-text">{{ $music.short }}</p>
+
+        <ul class="feature-points">
+          {{- range first 4 $music.features }}
+          <li>
+            <strong>{{ .title }}</strong>
+            <span>{{ .text }}</span>
+          </li>
+          {{- end }}
+        </ul>
+
+        <div class="feature-actions">
+          {{- range $i, $d := $music.downloads }}
+          <a class="btn {{ if eq $i 0 }}btn-white{{ else }}btn-outline-light{{ end }}" href="{{ $d.url }}" target="_blank" rel="noopener">{{ $d.label }}</a>
+          {{- end }}
+          <a class="link-light" href="{{ printf "/tools/%s/" $music.slug | relURL }}">查看完整介绍</a>
+        </div>
+        <p class="feature-note">{{ $music.version_note }} · {{ delimit $music.platforms " / " }} · {{ $music.license }}</p>
+      </div>
+
+      <div class="feature-music-visual" aria-hidden="true">
+        <div class="music-screen music-screen-main">
+          {{ partial "shot.html" (dict "src" "images/tools/music-playlist-sorter/screenshot-main.png" "alt" "" "sizes" "(max-width: 680px) 86vw, (max-width: 900px) 82vw, 480px") }}
+        </div>
+        <div class="music-screen music-screen-phone">
+          {{ partial "shot.html" (dict "src" "images/tools/music-playlist-sorter/android-home.png" "alt" "" "sizes" "(max-width: 680px) 24vw, 145px") }}
+        </div>
+        <div class="music-screen music-screen-phone music-screen-phone-two">
+          {{ partial "shot.html" (dict "src" "images/tools/music-playlist-sorter/android-likes.png" "alt" "" "sizes" "(max-width: 680px) 24vw, 145px") }}
+        </div>
+      </div>
+    </article>
+
+    <div class="tiny-head">
+      <div>
+        <h3>TinyTools 本地工具</h3>
+        <p>Windows 单文件，Win32 原生界面；能离线处理的就不联网。</p>
+      </div>
+      <a class="text-link" href="{{ "/tools/" | relURL }}">全部工具</a>
+    </div>
+
+    <div class="tool-rows">
+      {{- range $tiny }}
+        {{- partial "tool-row.html" (dict "tool" . "thumb" true) }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="principles-section">
+  <div class="container">
+    <div class="principles-grid">
+      <div class="principle">
+        <span class="principle-mark" aria-hidden="true"></span>
+        <h2>能本地就本地</h2>
+        <p>FrameToolbox、FrameGrab、ChatClean 完全离线运行；PhoneRemote 只走局域网；MusicSorter 的登录凭证和备份只存在本机。</p>
+      </div>
+      <div class="principle">
+        <span class="principle-mark" aria-hidden="true"></span>
+        <h2>单文件，少依赖</h2>
+        <p>Windows 工具都是单文件 exe，不装运行库、不套浏览器内核。需要用的 FFmpeg、Poppler 已经放进程序里。</p>
+      </div>
+      <div class="principle">
+        <span class="principle-mark" aria-hidden="true"></span>
+        <h2>开源，也说清边界</h2>
+        <p>所有仓库代码都以 MIT 许可开源。exe 未做代码签名，可能被 SmartScreen 提示；每个工具的能力与限制都写在详情页和文档里。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-band">
+      <div class="cta-copy">
+        <h2>不想慢慢翻？直接去下载页。</h2>
+        <p>按工具列出 Windows 与 Android 安装文件、版本号和 SHA256 校验入口。</p>
+        <a class="btn btn-primary" href="{{ "/download/" | relURL }}">打开下载页</a>
+      </div>
+      <div class="cta-icons" aria-hidden="true">
+        {{- range $tools }}
+          {{ partial "icon.html" (dict "src" .icon) }}
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
