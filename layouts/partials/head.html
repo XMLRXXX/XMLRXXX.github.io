@@ -26,6 +26,18 @@
     } catch (e) {}
   })();
 </script>
+{{- if .IsHome }}
+<script>
+  (function () {
+    try {
+      if (!sessionStorage.getItem('xmlrxxx-hero-seen')) {
+        document.documentElement.classList.add('hero-enter');
+        sessionStorage.setItem('xmlrxxx-hero-seen', '1');
+      }
+    } catch (e) {}
+  })();
+</script>
+{{- end }}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- if eq .Kind "404" }}

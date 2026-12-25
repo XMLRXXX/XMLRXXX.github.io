@@ -9,6 +9,7 @@
     {{- $wide = $wide | append . -}}
   {{- end -}}
 {{- end -}}
+{{- $multi := or (gt (len $wide) 1) (gt (len $phones) 1) -}}
 
 <section class="tool-hero">
   <div class="container">
@@ -37,6 +38,9 @@
 
 <section class="gallery-section">
   <div class="container">
+    {{- if $multi }}
+    <p class="gallery-hint" aria-hidden="true">左右滑动查看更多截图</p>
+    {{- end }}
     {{- if eq (len $wide) 1 }}
       {{- range $wide }}
         {{- $shot := . }}
@@ -48,12 +52,12 @@
         </figure>
       {{- end }}
     {{- else if gt (len $wide) 1 }}
-      <div class="gallery-wide-grid">
+      <div class="gallery-wide-grid" data-reveal-group data-gallery-rail role="group" aria-label="界面截图">
         {{- range $wide }}
           {{- $shot := . }}
-          <figure class="gallery-card">
+          <figure class="gallery-card" data-reveal>
             <div class="gallery-frame">
-              {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" "(max-width: 680px) calc(100vw - 40px), (max-width: 1240px) calc(50vw - 36px), 600px") }}
+              {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" "(max-width: 680px) 86vw, (max-width: 1240px) calc(50vw - 36px), 600px") }}
             </div>
             <figcaption>{{ $shot.caption }}</figcaption>
           </figure>
@@ -62,12 +66,12 @@
     {{- end }}
 
     {{- with $phones }}
-    <div class="phone-grid">
+    <div class="phone-grid" data-reveal-group data-gallery-rail role="group" aria-label="手机界面截图">
       {{- range . }}
         {{- $shot := . }}
-        <figure class="phone-card">
+        <figure class="phone-card" data-reveal>
           <div class="phone-frame">
-            {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" "(max-width: 680px) 30vw, 235px") }}
+            {{ partial "shot.html" (dict "src" $shot.src "alt" $shot.alt "sizes" "(max-width: 680px) 42vw, 235px") }}
           </div>
           <figcaption>{{ $shot.caption }}</figcaption>
         </figure>
@@ -79,13 +83,13 @@
 
 <section class="section section-tight">
   <div class="container tool-layout">
-    <div class="tool-main">
-      <section class="content-block" id="about">
+    <div class="tool-main" data-reveal-group>
+      <section class="content-block" id="about" data-reveal>
         <h2>关于 {{ $tool.name }}</h2>
         {{- range $tool.intro }}<p>{{ . }}</p>{{ end }}
       </section>
 
-      <section class="content-block" id="features">
+      <section class="content-block" id="features" data-reveal>
         <h2>核心特性</h2>
         <div class="feature-grid">
           {{- range $tool.features }}
@@ -97,7 +101,7 @@
         </div>
       </section>
 
-      <section class="content-block" id="start">
+      <section class="content-block" id="start" data-reveal>
         <h2>快速开始</h2>
         <ol class="steps">
           {{- range $tool.quickstart }}
@@ -106,14 +110,14 @@
         </ol>
       </section>
 
-      <section class="content-block" id="tech">
+      <section class="content-block" id="tech" data-reveal>
         <h2>技术栈</h2>
         <ul class="chip-list">
           {{- range $tool.tech }}<li>{{ . }}</li>{{ end }}
         </ul>
       </section>
 
-      <details class="disclaimer">
+      <details class="disclaimer" data-reveal>
         <summary>说明与免责声明</summary>
         <ul>
           {{- range $tool.disclaimer }}<li>{{ . }}</li>{{ end }}
@@ -123,8 +127,8 @@
       <p class="back-link"><a href="{{ "/tools/" | relURL }}">← 返回全部工具</a></p>
     </div>
 
-    <aside class="tool-aside" aria-label="下载与链接">
-      <div class="aside-panel">
+    <aside class="tool-aside" aria-label="下载与链接" data-reveal-group>
+      <div class="aside-panel" data-reveal>
         <h2>下载 {{ $tool.name }}</h2>
         <div class="download-stack">
           {{- range $tool.downloads }}
@@ -142,7 +146,7 @@
         </ul>
       </div>
 
-      <div class="aside-panel">
+      <div class="aside-panel" data-reveal>
         <h2>文档与反馈</h2>
         <ul class="aside-links">
           {{- range $tool.docs }}

@@ -9,10 +9,10 @@
 
 <section class="section section-tight">
   <div class="container">
-    <div class="tool-rows">
+    <div class="tool-rows" data-reveal-group>
       {{- range site.Params.tool_order }}
         {{- $tool := index hugo.Data.tools . }}
-        {{- partial "tool-row.html" (dict "tool" $tool "thumb" true) }}
+        {{- partial "tool-row.html" (dict "tool" $tool "thumb" true "reveal" true) }}
       {{- end }}
     </div>
   </div>

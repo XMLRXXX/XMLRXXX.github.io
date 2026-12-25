@@ -11,7 +11,36 @@
         {{- $url := .URL }}
         {{- if not (hasPrefix $url "http") }}{{ $url = $url | relURL }}{{ end }}
         {{- $active := or (eq $current $url) (and (ne $url "/") (hasPrefix $current $url)) }}
+        {{- if eq .Name "工具" }}
+        <div class="nav-menu" data-nav-menu>
+          <a class="nav-link nav-menu-trigger{{ if $active }} is-active{{ end }}" href="{{ $url }}" aria-expanded="false" aria-controls="tools-mega"{{ if $active }} aria-current="page"{{ end }}>
+            {{ .Name }}
+            <svg class="nav-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="mega-menu" id="tools-mega">
+            <div class="mega-panel">
+              <div class="mega-list">
+                {{- range site.Params.tool_order }}
+                  {{- $tool := index hugo.Data.tools . }}
+                  <a class="mega-item" href="{{ printf "/tools/%s/" $tool.slug | relURL }}">
+                    <span class="icon-tile mega-icon">{{ partial "icon.html" (dict "src" $tool.icon) }}</span>
+                    <span class="mega-item-copy">
+                      <span class="mega-item-title"><strong>{{ $tool.name }}</strong><span>{{ $tool.cn }}</span></span>
+                      <span class="mega-item-desc">{{ $tool.short }}</span>
+                    </span>
+                  </a>
+                {{- end }}
+                <a class="mega-more" href="{{ "/tools/" | relURL }}">
+                  <strong>全部工具</strong>
+                  <span>完整介绍与下载</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {{- else }}
         <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
       {{- end }}
       <a class="nav-link nav-link-ext" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a>
     </nav>

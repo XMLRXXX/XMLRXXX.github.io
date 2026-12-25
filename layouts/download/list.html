@@ -9,10 +9,10 @@
 
 <section class="section section-tight">
   <div class="container">
-    <div class="download-list">
+    <div class="download-list" data-reveal-group>
       {{- range site.Params.tool_order }}
         {{- $tool := index hugo.Data.tools . }}
-        <article class="download-item">
+        <article class="download-item" data-reveal>
           <div class="download-item-head">
             <span class="icon-tile icon-tile-lg">{{ partial "icon.html" (dict "src" $tool.icon) }}</span>
             <div>
@@ -41,7 +41,7 @@
       {{- end }}
     </div>
 
-    <div class="notice">
+    <div class="notice" data-reveal>
       <h2>下载前说明</h2>
       <ul>
         <li>Windows exe 都没有购买代码签名证书，首次运行可能提示「未知发布者」或「已保护你的电脑」；确认文件来自本页对应的 GitHub Release 后，可点「更多信息 → 仍要运行」。</li>

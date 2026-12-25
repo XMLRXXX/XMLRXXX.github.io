@@ -9,14 +9,14 @@
 
 <section class="section section-tight">
   <div class="container about-layout">
-    <div class="about-main">
-      <div class="content-block">
+    <div class="about-main" data-reveal-group>
+      <div class="content-block" data-reveal>
         <h2>这些工具从哪里来</h2>
         <p>XMLRXXX 是一组本地小工具：从歌单整理、音视频与图片处理，到对话文本清洗和局域网遥控，每个工具只解决一件具体的小事，能单独下载使用。</p>
         <p>它们解决的问题都很小，但都很具体：不想为了截几张图安装一个播放器，不想为了转一个 HEIC 安装一整套图片软件，不想把对话内容上传到某个网页工具里再处理。</p>
       </div>
 
-      <div class="content-block">
+      <div class="content-block" data-reveal>
         <h2>共同的做法</h2>
         <ul class="about-values">
           <li><strong>先看能不能在本机做完。</strong><span>能在本机完成的事，就不走云端，也不要求注册账号。</span></li>
@@ -26,7 +26,7 @@
         </ul>
       </div>
 
-      <div class="content-block">
+      <div class="content-block" data-reveal>
         <h2>工具一览</h2>
         <div class="tool-rows tool-rows-compact">
           {{- range site.Params.tool_order }}
@@ -36,15 +36,15 @@
         </div>
       </div>
 
-      <div class="content-block">
+      <div class="content-block" data-reveal>
         <h2>说明</h2>
         <p>所有工具都是个人开发的开源项目，与 QQ 音乐、网易云音乐、FFmpeg、Apple 等第三方品牌或项目没有隶属或官方关联。软件按「现状」提供；使用前请阅读各工具详情页中的说明与免责声明。</p>
         <p>这个站点本身是一个纯静态的 Hugo 站：没有后端、没有账号系统、没有统计脚本。</p>
       </div>
     </div>
 
-    <aside class="about-aside">
-      <div class="aside-panel">
+    <aside class="about-aside" data-reveal-group>
+      <div class="aside-panel" data-reveal>
         <h2>概览</h2>
         <dl class="facts-list">
           <div><dt>形态</dt><dd>本地小工具</dd></div>
@@ -53,7 +53,7 @@
           <div><dt>运行方式</dt><dd>本地优先</dd></div>
         </dl>
       </div>
-      <div class="aside-panel">
+      <div class="aside-panel" data-reveal>
         <h2>GitHub</h2>
         <p class="aside-text">源码、版本记录、使用文档和问题反馈都在 GitHub 上。</p>
         <a class="btn btn-primary btn-block" href="{{ site.Params.github }}" target="_blank" rel="noopener">打开 XMLRXXX 主页</a>

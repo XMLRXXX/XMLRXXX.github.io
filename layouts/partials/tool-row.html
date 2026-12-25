@@ -1,8 +1,9 @@
 {{- $tool := .tool -}}
 {{- $thumb := .thumb | default false -}}
+{{- $reveal := .reveal | default false -}}
 {{- $lead := "" -}}
 {{- range $tool.screenshots }}{{ if .lead }}{{ $lead = . }}{{ end }}{{ end -}}
-<a class="tool-row tool-row--{{ $tool.slug }}" href="{{ printf "/tools/%s/" $tool.slug | relURL }}">
+<a class="tool-row tool-row--{{ $tool.slug }}" href="{{ printf "/tools/%s/" $tool.slug | relURL }}"{{ if $reveal }} data-reveal{{ end }}>
   <span class="row-icon icon-tile">{{ partial "icon.html" (dict "src" $tool.icon) }}</span>
   <span class="row-main">
     <span class="row-title"><strong>{{ $tool.name }}</strong><span>{{ $tool.cn }}</span></span>
