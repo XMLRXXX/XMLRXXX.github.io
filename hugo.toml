@@ -12,7 +12,7 @@ summaryLength = 80
   description = "XMLRXXX 的本地小工具集：把常用小事做成趁手的本地工具，免费开源。"
   author = "XMLRXXX"
   github = "https://github.com/XMLRXXX"
-  tool_order = ["music-playlist-sorter", "frame-toolbox", "frame-grab", "chat-clean", "phone-remote"]
+  tool_order = ["music-playlist-sorter", "quant-pivot", "frame-toolbox", "frame-grab", "chat-clean", "phone-remote"]
   tiny_order = ["frame-toolbox", "frame-grab", "chat-clean", "phone-remote"]
 
 [menus]

@@ -446,3 +446,94 @@ phone-remote:
     - 本项目为个人开发的非官方工具，与相关系统或软件厂商无关联。
     - 仅限在可信 Wi-Fi / 局域网内控制自己的设备；请妥善保管配对码与二维码，不要暴露在公网或让他人未经授权连接。
     - 模拟键鼠可能触发部分软件的风控或账号安全验证；相关风险请自行评估，严禁用于未经授权的设备控制。
+
+quant-pivot:
+  slug: quant-pivot
+  name: QuantPivot
+  cn: 枢机
+  series: QuantPivot
+  series_label: 盯盘与量化辅助
+  featured: true
+  icon: images/tools/quant-pivot/icon.png
+  hero_image: images/tools/quant-pivot/overview.png
+  accent: "#1f6feb"
+  tagline: A 股、美股与场外基金盯盘，量化信号与精确操作单放进一个 Windows 桌面窗口。
+  short: 七页桌面看板：A 股大盘评分、涨跌停池、美股行情与 K 线、基金持仓穿透、量化指标与策略回测，以及精确到基金和金额的每日操作单。
+  repo: https://github.com/XMLRXXX/quant-pivot
+  release_tag: v2.3.0
+  version: 2.3.0
+  version_note: v2.3.0 · Windows 10/11 x64
+  release_url: https://github.com/XMLRXXX/quant-pivot/releases/latest
+  sha256_url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/SHA256SUMS.txt
+  platforms:
+    - Windows 10/11
+  license: MIT
+  size_label: 单文件 EXE · 约 487 KB
+  tags:
+    - A 股
+    - 美股
+    - 场外基金
+    - 量化辅助
+  intro:
+    - 枢机 QuantPivot 是一个 Windows 纯窗口桌面看板：把 A 股大盘评分、涨跌停池与涨跌分布、美股指数与个股行情、场外基金持仓穿透，以及量化指标、信号扫描和策略回测集中在同一套界面里。
+    - 操作页会按目标仓位、再平衡阈值、持有期与赎回费规则生成今日参考操作单，精确到基金、金额和费用；不会自动下单，所有交易都由本人在支付宝或券商 App 确认。
+  features:
+    - title: 七个页面
+      text: 总览、行情、持仓、复盘、操作、资讯、设置；Ctrl+1…7 切换，F5 刷新，Ctrl+K 搜索代码/名称或执行命令。
+    - title: A 股情绪面板
+      text: 大盘打分 0–100，涨跌停池与涨跌分布、赚钱效应、行业与概念、消息面一屏查看。
+    - title: 美股行情与 K 线
+      text: 纳斯达克 100、标普 500、道琼斯与常见美股个股报价、资料和日 K 线。
+    - title: 持仓穿透与估算
+      text: 场外基金持仓管理、对应指数/ETF 映射、盘中估算、前十大持仓穿透与个股 K 线联动。
+    - title: 量化指标与策略回测
+      text: 均线、MACD、KDJ、RSI 等指标，信号扫描与策略回测，辅助复盘和规则验证。
+    - title: 精确每日操作单
+      text: 再平衡与短线规则输出买卖基金、金额、预计费用与持有期冻结状态；支持复制与历史复盘。
+    - title: 本地数据优先
+      text: 配置、持仓账本与缓存保存在程序目录；API Key 可选，并使用 Windows DPAPI 加密保存。
+  screenshots:
+    - src: images/tools/quant-pivot/overview.png
+      alt: 枢机 QuantPivot 总览页
+      caption: 总览 · 大盘评分、涨跌停池与美股市场
+      shape: wide
+      lead: true
+    - src: images/tools/quant-pivot/quotes_us.png
+      alt: 枢机 QuantPivot 行情页美股日 K 线
+      caption: 行情 · 美股日 K 线与关键数据
+      shape: wide
+    - src: images/tools/quant-pivot/plan.png
+      alt: 枢机 QuantPivot 操作页今日操作单
+      caption: 操作 · 精确到基金与金额的今日操作单
+      shape: wide
+  downloads:
+    - label: 下载 QuantPivot
+      file: QuantPivot.exe
+      url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot.exe
+      meta: v2.3.0 · 单文件，免安装
+      primary: true
+    - label: 下载完整压缩包
+      file: QuantPivot-v2.3.0-win-x64.zip
+      url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot-v2.3.0-win-x64.zip
+      meta: v2.3.0 · EXE + 说明 + 许可
+  quickstart:
+    - 下载 QuantPivot.exe（或完整压缩包）并双击打开；首次运行会在程序目录生成配置与数据文件。
+    - 在「设置」中按需填写目标仓位、调仓阈值与可选数据源 Key。
+    - 浏览总览与行情，在「操作」页查看按规则生成的今日操作单，确认后到支付宝或券商 App 手动执行。
+  tech:
+    - C# WinForms
+    - .NET Framework 4.x
+    - GDI+ 自绘
+    - 东财 / 腾讯 / 新浪公开行情
+    - 单文件 EXE
+  docs:
+    - label: 完整使用说明
+      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt
+    - label: 更新说明
+      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v2.3_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
+    - label: 问题反馈
+      url: https://github.com/XMLRXXX/quant-pivot/issues
+  disclaimer:
+    - 本项目为个人开发的开源工具，与支付宝、天天基金、同花顺、Tushare、东方财富、腾讯、新浪及任何证券公司、基金公司均无隶属或官方关联。
+    - 软件内行情、估值、信号、回测与操作单仅作信息整理和规则演示，不构成投资建议；数据可能存在延迟、缺失或错误，请自行核对并承担交易风险。
+    - 不提供自动下单或代客理财功能；所有交易需由本人在官方交易渠道确认，历史表现不代表未来收益。截图中的金额与持仓为演示数据。

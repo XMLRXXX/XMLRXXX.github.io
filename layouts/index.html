@@ -1,7 +1,8 @@
-﻿{{ define "main" }}
+{{ define "main" }}
 {{- $tools := slice -}}
 {{- range site.Params.tool_order }}{{ $tools = $tools | append (index hugo.Data.tools .) }}{{ end -}}
 {{- $music := index hugo.Data.tools "music-playlist-sorter" -}}
+{{- $qp := index hugo.Data.tools "quant-pivot" -}}
 {{- $tiny := slice -}}
 {{- range site.Params.tiny_order }}{{ $tiny = $tiny | append (index hugo.Data.tools .) }}{{ end -}}
 {{- $signals := slice "本地处理" "离线可用" "单文件" "少依赖" "开源 MIT" "无账号" "无遥测" "桌面 + 手机" -}}
@@ -14,7 +15,7 @@
         <span class="hero-name">XMLRXXX</span>
         <span class="hero-sub">本地小工具，<br>各做一件事。</span>
       </h1>
-      <p class="hero-lede">整理两个平台的歌单、抽帧和转码、清洗导出的对话、把手机变成电脑遥控器。都能在本机完成，就用单文件把事做完。</p>
+      <p class="hero-lede">整理两个平台的歌单、盯 A 股/美股与场外基金、抽帧和转码、清洗导出的对话、把手机变成电脑遥控器。都能在本机完成，就用单文件把事做完。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#catalog">浏览全部工具</a>
         <a class="btn btn-secondary" href="{{ "/download/" | relURL }}">查看全部下载</a>
@@ -141,6 +142,18 @@
 
     <div class="tiny-head" data-reveal>
       <div>
+        <h3>QuantPivot 金融量化</h3>
+        <p>Windows 桌面盯盘与量化辅助：A 股、美股、场外基金、量化指标与每日操作单。</p>
+      </div>
+      <a class="text-link" href="{{ "/tools/quant-pivot/" | relURL }}">查看详情</a>
+    </div>
+
+    <div class="tool-rows" data-reveal-group>
+      {{- with $qp }}{{ partial "tool-row.html" (dict "tool" . "thumb" true "reveal" true) }}{{ end -}}
+    </div>
+
+    <div class="tiny-head" data-reveal>
+      <div>
         <h3>TinyTools 本地工具</h3>
         <p>Windows 单文件，Win32 原生界面；能离线处理的就不联网。</p>
       </div>
@@ -161,7 +174,7 @@
       <div class="principle" data-reveal>
         <span class="principle-mark" aria-hidden="true"></span>
         <h2>能本地就本地</h2>
-        <p>FrameToolbox、FrameGrab、ChatClean 完全离线运行；PhoneRemote 只走局域网；MusicSorter 的登录凭证和备份只存在本机。</p>
+        <p>FrameToolbox、FrameGrab、ChatClean 完全离线运行；PhoneRemote 只走局域网；MusicSorter 的登录凭证和备份只存在本机，QuantPivot 的配置与持仓账本也保存在本地。</p>
       </div>
       <div class="principle" data-reveal>
         <span class="principle-mark" aria-hidden="true"></span>

@@ -1,6 +1,6 @@
 # XMLRXXX 站点
 
-XMLRXXX 本地小工具集的静态主页，用来展示 MusicSorter 与 TinyTools 系列工具，并提供版本说明和下载入口。
+XMLRXXX 本地小工具集的静态主页，用来展示 MusicSorter、QuantPivot 与 TinyTools 系列工具，并提供版本说明和下载入口。
 
 在线地址：<https://xmlrxxx.github.io/>
 
