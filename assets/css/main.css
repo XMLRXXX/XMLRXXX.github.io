@@ -642,7 +642,7 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 66px 0 78px;
+  padding: 48px 0 56px;
   background:
     radial-gradient(820px 460px at 92% -8%, var(--hero-glow), transparent 68%),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
@@ -708,7 +708,7 @@ h3 {
 }
 
 .hero-title {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
 }
 
 .hero-name {
@@ -720,28 +720,11 @@ h3 {
   color: var(--ink);
 }
 
-.hero-sub {
-  display: block;
-  margin-top: 22px;
-  font-size: clamp(28px, 3.5vw, 44px);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-}
-
-.hero-lede {
-  max-width: 530px;
-  margin: 20px 0 0;
-  color: var(--ink-2);
-  font-size: 16.5px;
-  line-height: 1.78;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 22px;
 }
 
 .hero-facts {
@@ -749,8 +732,8 @@ h3 {
   flex-wrap: wrap;
   gap: 18px 34px;
   list-style: none;
-  margin: 34px 0 0;
-  padding: 20px 0 0;
+  margin: 26px 0 0;
+  padding: 16px 0 0;
   border-top: 1px solid var(--line);
 }
 
@@ -781,20 +764,12 @@ h3 {
   animation: hero-rise 0.66s var(--ease) 0.06s backwards;
 }
 
-.hero-enter .hero-sub {
-  animation: hero-rise 0.66s var(--ease) 0.13s backwards;
-}
-
-.hero-enter .hero-lede {
-  animation: hero-rise 0.62s var(--ease) 0.2s backwards;
-}
-
 .hero-enter .hero-actions {
-  animation: hero-rise 0.62s var(--ease) 0.26s backwards;
+  animation: hero-rise 0.62s var(--ease) 0.14s backwards;
 }
 
 .hero-enter .hero-facts {
-  animation: hero-rise 0.62s var(--ease) 0.32s backwards;
+  animation: hero-rise 0.62s var(--ease) 0.2s backwards;
 }
 
 .hero-enter .hero-workbench {
@@ -2546,12 +2521,12 @@ h3 {
   }
 
   .hero {
-    padding: 42px 0 56px;
+    padding: 32px 0 42px;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 30px;
   }
 
   .hero-workbench {
@@ -2676,26 +2651,17 @@ h3 {
   }
 
   .hero {
-    padding: 34px 0 46px;
+    padding: 26px 0 36px;
   }
 
   .hero-name {
     font-size: clamp(56px, 17vw, 76px);
   }
 
-  .hero-sub {
-    font-size: 28px;
-    margin-top: 16px;
-  }
-
-  .hero-lede {
-    font-size: 15px;
-  }
-
   .hero-facts {
     gap: 14px 22px;
-    margin-top: 26px;
-    padding-top: 16px;
+    margin-top: 20px;
+    padding-top: 14px;
   }
 
   .hero-facts strong {
@@ -3139,8 +3105,6 @@ h3 {
 
   .hero-enter .hero-kicker,
   .hero-enter .hero-name,
-  .hero-enter .hero-sub,
-  .hero-enter .hero-lede,
   .hero-enter .hero-actions,
   .hero-enter .hero-facts,
   .hero-enter .hero-workbench {
