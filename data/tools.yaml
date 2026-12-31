@@ -457,45 +457,49 @@ quant-pivot:
   icon: images/tools/quant-pivot/icon.png
   hero_image: images/tools/quant-pivot/overview.png
   accent: "#1f6feb"
-  tagline: A 股、美股与场外基金盯盘，量化信号与精确操作单放进一个 Windows 桌面窗口。
-  short: 七页桌面看板：A 股大盘评分、涨跌停池、美股行情与 K 线、基金持仓穿透、量化指标与策略回测，以及精确到基金和金额的每日操作单。
+  tagline: A 股、美股与场外基金盯盘，量化信号、定投计划与精确操作单放进一个桌面窗口，Android 手机同步记账。
+  short: Windows + Android 双端：A 股大盘评分、涨跌停池、美股行情与 K 线、基金持仓穿透、申赎公告、独立定投、跨日分批建仓，以及精确到基金和金额的每日操作单。
   repo: https://github.com/XMLRXXX/quant-pivot
-  release_tag: v2.3.0
-  version: 2.3.0
-  version_note: v2.3.0 · Windows 10/11 x64
+  release_tag: v3.7.1
+  version: 3.7.1 / 1.3.7
+  version_note: 桌面 v3.7.1 · Android v1.3.7
   release_url: https://github.com/XMLRXXX/quant-pivot/releases/latest
   sha256_url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/SHA256SUMS.txt
   platforms:
     - Windows 10/11
+    - Android 8+
   license: MIT
-  size_label: 单文件 EXE · 约 487 KB
+  size_label: 单文件 EXE + APK
   tags:
     - A 股
     - 美股
     - 场外基金
+    - 定投与公告
     - 量化辅助
   intro:
-    - 枢机 QuantPivot 是一个 Windows 纯窗口桌面看板：把 A 股大盘评分、涨跌停池与涨跌分布、美股指数与个股行情、场外基金持仓穿透，以及量化指标、信号扫描和策略回测集中在同一套界面里。
-    - 操作页会按目标仓位、再平衡阈值、持有期与赎回费规则生成今日参考操作单，精确到基金、金额和费用；不会自动下单，所有交易都由本人在支付宝或券商 App 确认。
+    - 枢机 QuantPivot 是一个纯窗口桌面看板，并附带 Android 独立账本 App：把 A 股大盘评分、涨跌停池、美股指数与个股行情、场外基金持仓穿透、申赎公告、定投计划、量化指标与策略回测集中在同一套流程里，两端可通过同一 Wi-Fi 局域网同步账本与规则。
+    - 操作页按目标仓位、再平衡阈值、回撤限额与分批建仓规则生成今日参考操作单，精确到基金、金额、费用与执行日期；不会自动下单，所有交易都由本人在支付宝或券商 App 确认。
   features:
-    - title: 七个页面
-      text: 总览、行情、持仓、复盘、操作、资讯、设置；Ctrl+1…7 切换，F5 刷新，Ctrl+K 搜索代码/名称或执行命令。
-    - title: A 股情绪面板
-      text: 大盘打分 0–100，涨跌停池与涨跌分布、赚钱效应、行业与概念、消息面一屏查看。
-    - title: 美股行情与 K 线
-      text: 纳斯达克 100、标普 500、道琼斯与常见美股个股报价、资料和日 K 线。
-    - title: 持仓穿透与估算
-      text: 场外基金持仓管理、对应指数/ETF 映射、盘中估算、前十大持仓穿透与个股 K 线联动。
-    - title: 量化指标与策略回测
-      text: 均线、MACD、KDJ、RSI 等指标，信号扫描与策略回测，辅助复盘和规则验证。
+    - title: 七大页面与快捷操作
+      text: 总览、行情、持仓、复盘、操作、资讯、设置；支持 Ctrl+1…7 切换、F5 刷新与 Ctrl+K 搜索代码、名称或命令。
+    - title: 申赎状态公告
+      text: 识别限购、暂停/恢复申购赎回与近 30 天巨额赎回，自动提取限购金额；仅限直销机构或非港股通交易日的公告不计为全渠道暂停。
+    - title: 独立定投计划
+      text: 设置每月扣款日（1–28）、每期金额、起始日与启停；累计投入、份额和收益估算，到点「记一期」写入已确认买入流水并自动计费。
+    - title: 跨日分批建仓
+      text: 按单日建仓上限把目标缺口拆到多个交易日，每日预算 = 剩余缺口 ÷ 剩余交易日，再受回撤与亏损限额折减，避免一次把现金买光。
     - title: 精确每日操作单
-      text: 再平衡与短线规则输出买卖基金、金额、预计费用与持有期冻结状态；支持复制与历史复盘。
+      text: 再平衡与短线规则输出买卖基金、金额、预计费用与执行日期；支持交易日历、15:00 后顺延、QDII T+2 确认与 T+10 到账提示。
+    - title: 持仓穿透与估算
+      text: 场外基金持仓管理、指数/ETF 映射、盘中估算与前十大持仓穿透；持仓流水统一展示买入、卖出、分红与校准。
+    - title: Android 独立账本
+      text: 手机端离线记账、规则与操作单同口径复算；支持局域网发现与 6 位配对码双向同步，可合并或直接覆盖。
     - title: 本地数据优先
-      text: 配置、持仓账本与缓存保存在程序目录；API Key 可选，并使用 Windows DPAPI 加密保存。
+      text: 配置、持仓账本与缓存保存在本机；API Key 可选，桌面端用 Windows DPAPI 加密，手机端用 Keystore 加密，不上传作者服务器。
   screenshots:
     - src: images/tools/quant-pivot/overview.png
       alt: 枢机 QuantPivot 总览页
-      caption: 总览 · 大盘评分、涨跌停池与美股市场
+      caption: 总览 · 大盘评分、涨跌停池与市场概览
       shape: wide
       lead: true
     - src: images/tools/quant-pivot/quotes_us.png
@@ -507,30 +511,32 @@ quant-pivot:
       caption: 操作 · 精确到基金与金额的今日操作单
       shape: wide
   downloads:
-    - label: 下载 QuantPivot
+    - label: 下载 Windows 桌面版
       file: QuantPivot.exe
       url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot.exe
-      meta: v2.3.0 · 单文件，免安装
+      meta: v3.7.1 · 单文件，免安装
       primary: true
-    - label: 下载完整压缩包
-      file: QuantPivot-v2.3.0-win-x64.zip
-      url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot-v2.3.0-win-x64.zip
-      meta: v2.3.0 · EXE + 说明 + 许可
+    - label: 下载 Android 手机版
+      file: QuantPivot-Android-v1.3.7.apk
+      url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot-Android-v1.3.7.apk
+      meta: v1.3.7 · Android 8.0 及以上
   quickstart:
-    - 下载 QuantPivot.exe（或完整压缩包）并双击打开；首次运行会在程序目录生成配置与数据文件。
-    - 在「设置」中按需填写目标仓位、调仓阈值与可选数据源 Key。
-    - 浏览总览与行情，在「操作」页查看按规则生成的今日操作单，确认后到支付宝或券商 App 手动执行。
+    - Windows 下载 QuantPivot.exe 双击打开；Android 安装 APK，首次允许「安装未知应用」。首次运行会在本机生成配置与账本文件。
+    - 在「设置」中填写目标仓位、调仓阈值、最低保留现金与可选数据源 Key；手机端可在设置页开启局域网同步，与桌面端用 6 位配对码配对。
+    - 在「操作」页查看今日操作单与规则核对，按需使用「定投计划」「刷新公告」「规则设置」；确认后到支付宝或券商 App 手动执行。
   tech:
     - C# WinForms
     - .NET Framework 4.x
-    - GDI+ 自绘
+    - Android WebView
     - 东财 / 腾讯 / 新浪公开行情
-    - 单文件 EXE
+    - 单文件 EXE + APK
   docs:
     - label: 完整使用说明
       url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt
     - label: 更新说明
-      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v2.3_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
+      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v3.7.1_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
+    - label: Android 端说明
+      url: https://github.com/XMLRXXX/quant-pivot/blob/main/android/README.md
     - label: 问题反馈
       url: https://github.com/XMLRXXX/quant-pivot/issues
   disclaimer:
