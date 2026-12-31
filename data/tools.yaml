@@ -460,9 +460,9 @@ quant-pivot:
   tagline: A 股、美股与场外基金盯盘，量化信号、定投计划与精确操作单放进一个桌面窗口，Android 手机同步记账。
   short: Windows + Android 双端：A 股大盘评分、涨跌停池、美股行情与 K 线、基金持仓穿透、申赎公告、独立定投、跨日分批建仓，以及精确到基金和金额的每日操作单。
   repo: https://github.com/XMLRXXX/quant-pivot
-  release_tag: v3.7.1
-  version: 3.7.1 / 1.3.7
-  version_note: 桌面 v3.7.1 · Android v1.3.7
+  release_tag: v3.7.2
+  version: 3.7.2 / 1.3.8
+  version_note: 桌面 v3.7.2 · Android v1.3.8
   release_url: https://github.com/XMLRXXX/quant-pivot/releases/latest
   sha256_url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/SHA256SUMS.txt
   platforms:
@@ -514,12 +514,12 @@ quant-pivot:
     - label: 下载 Windows 桌面版
       file: QuantPivot.exe
       url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot.exe
-      meta: v3.7.1 · 单文件，免安装
+      meta: v3.7.2 · 单文件，免安装
       primary: true
     - label: 下载 Android 手机版
-      file: QuantPivot-Android-v1.3.7.apk
-      url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot-Android-v1.3.7.apk
-      meta: v1.3.7 · Android 8.0 及以上
+      file: QuantPivot-Android-v1.3.8.apk
+      url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot-Android-v1.3.8.apk
+      meta: v1.3.8 · Android 8.0 及以上
   quickstart:
     - Windows 下载 QuantPivot.exe 双击打开；Android 安装 APK，首次允许「安装未知应用」。首次运行会在本机生成配置与账本文件。
     - 在「设置」中填写目标仓位、调仓阈值、最低保留现金与可选数据源 Key；手机端可在设置页开启局域网同步，与桌面端用 6 位配对码配对。
@@ -534,7 +534,7 @@ quant-pivot:
     - label: 完整使用说明
       url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt
     - label: 更新说明
-      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v3.7.1_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
+      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v3.7.2_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
     - label: Android 端说明
       url: https://github.com/XMLRXXX/quant-pivot/blob/main/android/README.md
     - label: 问题反馈
