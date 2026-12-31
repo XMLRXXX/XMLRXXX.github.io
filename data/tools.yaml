@@ -12,8 +12,8 @@ music-playlist-sorter:
   short: QQ 音乐 / 网易云音乐歌单分类与整理，Windows 桌面版与 Android 手机版共用一套流程。
   repo: https://github.com/XMLRXXX/music-playlist-sorter
   release_tag: v2.9.3
-  version: 2.9.3 / 0.5.41
-  version_note: 桌面版 2.9.3 · Android 0.5.41
+  version: 2.9.3 / 0.5.47
+  version_note: 桌面版 2.9.3 · Android 0.5.47
   release_url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest
   sha256_url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest/download/SHA256SUMS.txt
   platforms:
@@ -75,9 +75,9 @@ music-playlist-sorter:
       meta: v2.9.3 · 绿色单文件，免安装
       primary: true
     - label: 下载 Android 手机版
-      file: MusicSorter-Android-v0.5.41.apk
-      url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest/download/MusicSorter-Android-v0.5.41.apk
-      meta: v0.5.41 · Android 8.0 及以上
+      file: MusicSorter-Android-v0.5.47.apk
+      url: https://github.com/XMLRXXX/music-playlist-sorter/releases/latest/download/MusicSorter-Android-v0.5.47.apk
+      meta: v0.5.47 · Android 8.0 及以上
   quickstart:
     - 下载并打开对应版本。Windows 双击 MusicSorter.exe；Android 安装 APK，首次需允许「安装未知应用」。
     - 选择 QQ 音乐或网易云音乐并登录。Windows 在右上角选平台后手机扫码；Android 按 App 内提示操作。
