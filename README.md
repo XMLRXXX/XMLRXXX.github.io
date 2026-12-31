@@ -49,10 +49,10 @@ hugo --minify --destination public
 
 ## 部署
 
-站点通过 GitHub Pages 发布，仓库为 `XMLRXXX/XMLRXXX.github.io`：
+站点通过 GitHub Pages 的 GitHub Actions 自动发布，仓库为 `XMLRXXX/XMLRXXX.github.io`：
 
-- `main` 分支：Hugo 源码。
-- `gh-pages` 分支：`public/` 构建产物（含 `.nojekyll`）。
-- GitHub Pages 来源设置为 `gh-pages` 分支根目录，站点地址 `https://xmlrxxx.github.io/`。
+- `main` 分支：Hugo 源码，同时是 Pages 的发布触发源。
+- `.github/workflows/pages.yml`：推送 `main` 或手动运行 `workflow_dispatch` 时，自动执行 `hugo --minify --destination public`，并将 `public/` 作为 Pages artifact 部署。
+- 无需创建或推送 `gh-pages` 分支；GitHub Pages 来源设置为 GitHub Actions（`build_type=workflow`），站点地址 `https://xmlrxxx.github.io/`。
 
-更新流程：修改源码 → 运行 `hugo --minify --destination public` → 推送 `main`，并把新的 `public/` 内容推送到 `gh-pages` 分支。
+更新流程：修改源码 → 提交并推送 `main` → Actions 自动构建并部署。
