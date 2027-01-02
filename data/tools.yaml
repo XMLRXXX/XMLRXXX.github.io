@@ -457,12 +457,12 @@ quant-pivot:
   icon: images/tools/quant-pivot/icon.png
   hero_image: images/tools/quant-pivot/overview.png
   accent: "#1f6feb"
-  tagline: A 股、美股与场外基金盯盘，量化信号、因子台账、情绪周期、定投计划与精确操作单放进一个桌面窗口，Android 手机同步记账。
-  short: Windows + Android 双端：A 股大盘评分、涨跌停池、美股行情与 K 线、基金持仓穿透、申赎公告、独立定投、跨日分批建仓、新手指导与纸面模拟盘、因子台账 2.0、市场情绪周期 + 主线识别、统一监控中心，以及精确到基金和金额的每日操作单。
+  tagline: A 股、美股与场外基金盯盘，量化信号、因子台账、情绪周期、过拟合稳健性研究、定投计划与精确操作单放进一个桌面窗口，Android 手机同步记账。
+  short: Windows + Android 双端：A 股大盘评分、涨跌停池、美股行情与 K 线、基金持仓穿透、申赎公告、独立定投、跨日分批建仓、新手指导与纸面模拟盘、因子台账 2.0、市场情绪周期 + 主线识别、统一监控中心、策略/因子/过拟合稳健性研究，以及精确到基金和金额的每日操作单。
   repo: https://github.com/XMLRXXX/quant-pivot
-  release_tag: v4.3.0
-  version: 4.3.0 / 1.3.8
-  version_note: 桌面 v4.3.0 · Android v1.3.8
+  release_tag: v4.4.0
+  version: 4.4.0 / 1.4.1
+  version_note: 桌面 v4.4.0 · Android v1.4.1
   release_url: https://github.com/XMLRXXX/quant-pivot/releases/latest
   sha256_url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/SHA256SUMS.txt
   platforms:
@@ -488,6 +488,8 @@ quant-pivot:
       text: 55 项因子台账（含 4 项严格 PIT 财务草稿）、Newey-West 稳健 t / BH-FDR、因子快照 SHA-256 版本与生命周期状态机；双源核验、Tushare 第三净值与组合暴露归因均为只读研究层。
     - title: 情绪周期与统一监控中心
       text: 六阶段市场情绪（原始分定阶段、EMA 参考、连续 2 日确认、弱档否决）与主线识别（过滤宽基）；监控中心对数据质量、持仓技术形态、策略守护、因子退役与情绪弱档做只读分级告警，不生成操作单。
+    - title: 策略与过拟合稳健性研究
+      text: 组合级回测、多资产压力测试、因子 V3 中性化与证据门槛、CSCV PBO / DSR / 参数高原 / walk-forward / 锁箱与试验登记、纸面前向验证 fail-closed、因子归因与晋升状态机；全部只读输出，不修改操作单与真实账本，Android 研究页只读展示桌面快照。
     - title: 申赎状态公告
       text: 识别限购、暂停/恢复申购赎回与近 30 天巨额赎回，自动提取限购金额；仅限直销机构或非港股通交易日的公告不计为全渠道暂停。
     - title: 独立定投计划
@@ -520,12 +522,12 @@ quant-pivot:
     - label: 下载 Windows 桌面版
       file: QuantPivot.exe
       url: https://github.com/XMLRXXX/quant-pivot/releases/latest/download/QuantPivot.exe
-      meta: v4.3.0 · 单文件，免安装
+      meta: v4.4.0 · 单文件，免安装
       primary: true
     - label: 下载 Android 手机版
-      file: QuantPivot-Android-v1.3.8.apk
-      url: https://github.com/XMLRXXX/quant-pivot/releases/download/v3.7.2/QuantPivot-Android-v1.3.8.apk
-      meta: v1.3.8 · Android 8.0 及以上（沿用上一版）
+      file: QuantPivot-Android-v1.4.1.apk
+      url: https://github.com/XMLRXXX/quant-pivot/releases/download/v4.4.0/QuantPivot-Android-v1.4.1.apk
+      meta: v1.4.1 · Android 8.0 及以上（只读展示桌面研究快照）
   quickstart:
     - Windows 下载 QuantPivot.exe 双击打开；Android 安装 APK，首次允许「安装未知应用」。首次运行会在本机生成配置与账本文件。
     - 在「设置」中填写目标仓位、调仓阈值、最低保留现金与可选数据源 Key；手机端可在设置页开启局域网同步，与桌面端用 6 位配对码配对。
@@ -540,7 +542,7 @@ quant-pivot:
     - label: 完整使用说明
       url: https://github.com/XMLRXXX/quant-pivot/blob/main/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md
     - label: 更新说明
-      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v4.3.0_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
+      url: https://github.com/XMLRXXX/quant-pivot/blob/main/docs/v4.4.0_%E6%9B%B4%E6%96%B0%E8%AF%B4%E6%98%8E.md
     - label: 构建与源码地图
       url: https://github.com/XMLRXXX/quant-pivot/blob/main/%E6%9E%84%E5%BB%BA%E8%AF%B4%E6%98%8E.md
     - label: Android 端说明
